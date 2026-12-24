@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadê o Papai Noel?</title>
+<meta name="claude:search" content="Rastreador do Papai Noel em português, ao vivo na noite de Natal. A Terra vista do espaço, à noite e com as luzes das cidades, mostra o trenó cidade por cidade; a pessoa escolhe a cidade dela e vê a que horas ele passa. Tem também um jogo de pegar o Rabugildo, um quati ranzinza que atrapalha a viagem, e uma cartinha com resposta em imagem. Toca música de Natal e guizos. Santa tracker, contagem regressiva de Natal.">
+<meta name="theme-color" content="#050a18">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--vinho:#4a0d2b;--fundo:#36081f;--menta:#c9efe4;--creme:#fff3e2;--verm:#c41f2d;--bisc:#b5652b;--rosa:#ffb9c0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--vinho);color:var(--creme);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+p{margin:0;max-width:60ch}
+.band{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+button,select,input,textarea{font:600 16px/1.3 Figtree,system-ui,sans-serif;color:var(--vinho)}
+button{min-height:44px;padding:9px 18px;border:0;border-radius:22px;background:var(--menta);cursor:pointer}
+button:hover{background:#fff}button.q{background:#ffffff1f;color:var(--creme)}button.q:hover{background:#ffffff38}
+button[aria-pressed=true]{background:var(--creme);color:var(--vinho)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+select,input,textarea{width:100%;min-height:48px;padding:11px 14px;border:0;border-radius:14px;background:var(--creme)}
+label{display:block;font-weight:700;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* abertura */
+#topo{background:radial-gradient(90% 80% at 30% 45%,#10234a 0,transparent 70%),linear-gradient(#050a18 60%,#0b1430)}
+#ceu{position:absolute;inset:0;width:100%;height:100%}#topo .in{position:relative}
+#topo{padding-block:clamp(16px,2.5vw,32px) clamp(30px,4vw,56px)}
+#topo .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(20px,4vw,56px);grid-template-areas:"g t" "g i";grid-template-rows:auto 1fr}
+#topo header{grid-area:t;align-self:end;padding-top:12px}
+#info{grid-area:i;display:grid;gap:18px;align-content:start}
+#palco{grid-area:g;align-self:center}
+#globo{position:relative;width:100%;aspect-ratio:1;max-width:640px;margin:auto}
+#globo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}#mapa{touch-action:pan-y;cursor:grab}
+#treno{position:absolute;left:0;top:0;width:clamp(170px,42%,270px);pointer-events:none;will-change:transform}
+#treno img{display:block;width:100%}
+#treno.gira img{animation:gira 1.1s ease-in-out infinite}@keyframes gira{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+#rab{position:absolute;width:112px;height:112px;margin:-56px;padding:0;border-radius:50%;background:none;animation:pula .5s ease-out}
+#rab:hover{background:none}#rab img,#retrato img,#chArte img{display:block;width:100%}
+@keyframes pula{0%{transform:scale(0)}70%{transform:scale(1.2)}}
+#som{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:14px;background:var(--creme)}#som.mudo .on,#som:not(.mudo) .off{display:none}
+#som.mini{width:46px;padding:0;justify-content:center}#som.mini span{display:none}
+#fala{position:absolute;left:4%;right:4%;bottom:1%;margin:auto;width:fit-content;max-width:420px;background:var(--creme);color:var(--vinho);border-radius:18px;padding:12px 18px;font-weight:600;text-align:center;line-height:1.35}
+#palco .row{justify-content:center;margin-top:12px}
+#agora{font-size:19px;line-height:1.4;margin-top:10px}#agora b{color:#fff}
+#hora{background:var(--verm);border-radius:26px;padding:20px 22px}
+#hora .num{font-size:clamp(46px,7vw,76px);font-variant-numeric:tabular-nums;margin-block:6px 4px;color:#fff}
+#placar{display:grid;grid-template-columns:1.55fr 1.1fr 1fr;gap:12px;margin:0}
+#placar div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+#placar dt{font-size:14px;line-height:1.3;color:var(--rosa)}#placar dd{margin:0;font:800 clamp(17px,1.9vw,23px)/1.2 Grandstander,sans-serif;font-variant-numeric:tabular-nums}
+
+/* Rabugildo */
+#quati{background:var(--menta);color:var(--vinho)}#quati :focus-visible{outline-color:var(--vinho)}
+#quati .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
+#retrato img{max-width:320px;margin:auto}
+#quati p{margin-block:14px}
+#prato{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+#prato li{width:52px;height:40px;border-radius:16px 16px 12px 12px;border:2px dashed #4a0d2b66}
+#prato li.ok{border:3px solid #8a4316;background:radial-gradient(circle at 30% 35%,#fff 0 2px,transparent 3px),radial-gradient(circle at 65% 60%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 25%,#fff 0 1.5px,transparent 2.5px),#e09a4c}
+
+/* roteiro */
+#roteiro{background:var(--fundo)}
+#lista{list-style:none;padding:0;margin:26px 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 26px}
+#lista button{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 12px;text-align:left;background:none;color:var(--creme);border-radius:12px;padding:9px 10px}
+#lista button:hover{background:#ffffff14}#lista .num{font-size:19px;line-height:1.3;grid-row:span 2}
+#lista small{font-size:14px;font-weight:400;color:var(--rosa)}
+#lista .aqui button{background:var(--verm)}#lista .aqui small{color:#fff}
+#lista .casa button{background:var(--menta);color:var(--vinho)}#lista .casa small{color:var(--vinho)}
+#lista .foi{opacity:.68}
+
+/* carta */
+#carta{background:var(--verm)}
+#carta .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,70px);align-items:center}
+#carta form{display:grid;gap:16px;margin-top:22px}
+#carta img{width:100%;display:block;border-radius:10px;transform:rotate(1.6deg);box-shadow:0 18px 0 -6px #7d0f1b}
+#carta small{font-size:14px}
+footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:var(--rosa)}
+
+#chegou{border:0;padding:32px 26px;border-radius:30px;background:var(--creme);color:var(--vinho);width:min(460px,calc(100vw - 32px));text-align:center}
+#chegou::backdrop{background:#36081fd9}#chegou p{margin:14px auto 20px}#chArte{background:#0b1a33;border-radius:18px;padding:14px;margin-bottom:22px}
+#chegou button{background:var(--verm);color:#fff}
+@media(max-width:760px){
+ #topo .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "i";grid-template-rows:none;gap:14px}
+ #globo{max-width:min(100%,58vh)}#palco .row{gap:7px}#palco .row button{padding-inline:12px;font-size:14px}#rab{width:88px;height:88px;margin:-44px}
+ #quati .in,#carta .in{grid-template-columns:minmax(0,1fr)}#retrato img{max-width:220px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+<main>
+<section class="band" id="topo"><canvas id="ceu" aria-hidden="true"></canvas><div class="in">
+  <header><h1>Cadê o Papai Noel?</h1><p id="agora">Procurando o trenó…</p></header>
+  <div id="palco">
+    <div id="globo">
+      <canvas id="terra" aria-hidden="true"></canvas>
+      <canvas id="mapa" role="img" aria-label="A Terra vista do espaço, com a posição do trenó. Arraste para girar."></canvas>
+      <div id="treno" aria-hidden="true"></div>
+      <button id="rab" type="button" aria-label="Pegar o Rabugildo" hidden></button>
+      <p id="fala" role="status" hidden></p>
+      <button id="som" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M15.5 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="somTxt">Toque para ouvir</span></button>
+    </div>
+    <div class="row">
+      <button class="q" id="seguir" type="button" aria-pressed="true">Seguir o trenó</button>
+      <button class="q" id="verCasa" type="button">Minha cidade</button>
+      <button class="q" id="menos" type="button" aria-label="Afastar">−</button>
+      <button class="q" id="mais" type="button" aria-label="Aproximar">+</button>
+    </div>
+  </div>
+  <div id="info">
+    <div id="hora"><div id="hTit">Ele passa na sua cidade às</div><div class="num" id="hNum">--:--</div><div id="hSub"></div></div>
+    <div><label for="cidade">Onde você está?</label><select id="cidade"></select>
+      <button class="q" id="gps" type="button" style="margin-top:10px" hidden>Usar minha localização</button></div>
+    <dl id="placar">
+      <div><dt>presentes entregues*</dt><dd id="pPres">0</dd></div>
+      <div><dt>até você, em linha reta</dt><dd id="pDist">-</dd></div>
+      <div><dt>paradas feitas</dt><dd id="pPar">0</dd></div>
+    </dl>
+    <div class="row"><button id="rapida" type="button">Ver a noite toda em 2 minutos</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="quati"><div class="in">
+  <div id="retrato"></div>
+  <div><h2 id="qTit">Cuidado com o Rabugildo</h2>
+    <p id="qTxt">Ele é um quati ranzinza que dormia no galpão do trenó e acordou no meio da viagem, com fome. Agora enrola pisca-pisca nas renas e gira a bússola. Quando ele aparecer no globo, toque nele rápido: cada captura vale uma rabanada, e de barriga cheia ele melhora.</p>
+    <h3 id="qNum">0 de 7 rabanadas</h3><ul id="prato" aria-hidden="true"></ul>
+    <div class="row" style="margin-top:20px"><button id="chamar" type="button" style="background:var(--vinho);color:#fff">Procurar o Rabugildo</button><button id="zerar" type="button" style="background:#fff" hidden>Jogar de novo</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="roteiro"><div class="in">
+  <h2>O caminho da noite</h2><p style="margin-top:12px" id="rTxt"></p>
+  <ol id="lista"></ol><button id="todas" type="button">Mostrar todas as paradas</button>
+</div></section>
+
+<section class="band" id="carta"><div class="in">
+  <div><h2>Escreva para o Papai Noel</h2><p style="margin-top:12px">A resposta chega na hora, em forma de cartão. Nada do que você escreve sai deste aparelho.</p>
+  <form id="form">
+    <div><label for="nome">Seu primeiro nome</label><input id="nome" maxlength="22" autocomplete="off"></div>
+    <div><label for="pedido">O que você quer de Natal?</label><textarea id="pedido" rows="2" maxlength="90"></textarea></div>
+    <div><label for="fui">Este ano eu fui…</label><select id="fui"><option value="0">um anjo</option><option value="1">quase um anjo</option><option value="2">meio Rabugildo</option></select></div>
+    <div class="row"><button id="baixar" type="button" hidden>Salvar o cartão</button><button id="mandar" type="button" hidden>Compartilhar</button><button id="copiar" type="button">Copiar convite</button></div>
+    <small id="cAviso" role="status">No celular, segure o dedo no cartão para salvar a imagem.</small>
+  </form></div>
+  <img id="cartao" alt="Cartão com a resposta do Papai Noel">
+</div></section>
+</main>
+<footer><div class="in">*Conta dos duendes, sem auditoria. O trenó chega a cada cidade na virada para 25 de dezembro, no horário de lá. Imagens da Terra: NASA Blue Marble e Black Marble. Nuvens ilustrativas.</div></footer>
+
+<dialog id="chegou"><div id="chArte"></div><h2 id="chTit"></h2><p id="chTxt"></p><button id="chOk" type="button">Já fui dormir!</button></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="land.js"></script>
+<script src="rota.js"></script>
+<script src="globo.js"></script>
+<script src="arte.js"></script>
+<script src="som.js"></script>
+<script>{
+const $ = i => document.getElementById(i), H = 3600e3, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem('noel-' + k); localStorage.setItem('noel-' + k, v); } catch { return null; } };
+const dois = n => String(n).padStart(2, '0'), numero = n => Math.round(n).toLocaleString('pt-BR');
+
+/* ---------- desenhos ---------- */
+const treno = carona => `<img src="${ARTE[carona ? 'trenoQuati' : 'treno']}" alt="">`, quati = feliz => `<img src="${ARTE[feliz ? 'feliz' : 'bravo']}" alt="">`;
+
+/* ---------- cidade e relógio ---------- */
+const cidades = [...Rota.PARADAS, ...Rota.EXTRAS], zona = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
+const offLocal = () => -new Date(Rota.ano(Date.now()), 11, 25).getTimezoneOffset() / 60;
+function palpite() {
+  const fim = zona.split('/').pop().replace(/_/g, ' '), z = { 'Sao Paulo': 'São Paulo', Bahia: 'Salvador', Belem: 'Belém', Cuiaba: 'Cuiabá', Maceio: 'Maceió', Noronha: 'Fernando de Noronha', Lisbon: 'Lisboa', London: 'Londres', 'New York': 'Nova York', Madrid: 'Madri', Tokyo: 'Tóquio', Rome: 'Roma', Berlin: 'Berlim' }[fim] || fim;
+  return cidades.find(c => c.n === z) || cidades.find(c => c.off === offLocal()) || cidades.find(c => c.n === 'São Paulo');
+}
+let casa = palpite();
+try { const g = JSON.parse(guarda('casa')); if (g && isFinite(g.lat) && isFinite(g.lon) && isFinite(g.off)) casa = g.gps ? g : cidades.find(c => c.n === g.n && c.p === g.p) || casa; } catch {}
+let rota, minha, sim = null;
+const VEL = () => (rota[rota.length - 1].t - rota[0].t) / 120e3;
+const tempo = () => sim ? sim.t0 + (performance.now() - sim.p0) * VEL() : Date.now();
+const hora = t => { const d = new Date(t + casa.off * H); return dois(d.getUTCHours()) + ':' + dois(d.getUTCMinutes()); };
+function remonta() { rota = Rota.montar(Rota.ano(Date.now()), casa); minha = rota.find(s => s.casa); }
+remonta();
+function opcoes() {
+  const ord = a => a.sort((x, y) => x.n.localeCompare(y.n, 'pt')), op = c => { const o = new Option(c.p === 'Brasil' ? c.n : `${c.n}, ${c.p}`, cidades.indexOf(c)); o.selected = c === casa; return o; };
+  const grupo = (l, a) => { const g = document.createElement('optgroup'); g.label = l; g.append(...a.map(op)); return g; };
+  const s = $('cidade'); s.replaceChildren();
+  if (casa.gps) s.append(new Option('Minha localização', 'gps', true, true));
+  s.append(grupo('Brasil', ord(cidades.filter(c => c.p === 'Brasil'))), grupo('Mundo', ord(cidades.filter(c => c.p !== 'Brasil'))));
+}
+function mudaCasa(c) { casa = c; guarda('casa', JSON.stringify(c)); remonta(); opcoes(); tAnt = tempo(); lista(); cartao(); painel(); olha(c); }
+$('cidade').onchange = e => { if (e.target.value !== 'gps') mudaCasa(cidades[e.target.value]); };
+const politica = document.permissionsPolicy || document.featurePolicy, noClaude = !!window.claude || self !== top;
+if (navigator.geolocation && !noClaude && isSecureContext && (!politica || politica.allowsFeature('geolocation'))) {
+  $('gps').hidden = false;
+  $('gps').onclick = () => { $('gps').textContent = 'Procurando você…'; navigator.geolocation.getCurrentPosition(
+    p => { $('gps').textContent = 'Usar minha localização'; mudaCasa({ n: 'sua casa', p: 'Sua localização', lat: +p.coords.latitude.toFixed(1), lon: +p.coords.longitude.toFixed(1), off: offLocal(), gps: true }); },
+    () => { $('gps').textContent = 'Não deu. Escolha a cidade na lista'; }, { timeout: 1e4, maximumAge: 6e5 }); };
+}
+
+/* ---------- globo ---------- */
+const cv = $('mapa'), cx = cv.getContext('2d'), proj = d3.geoOrthographic().clipAngle(90).precision(.6), traco = d3.geoPath(proj, cx);
+let W = 0, zoom = 1, segue = true, rot = [40, 10], alvo = null, pos = [0, 89], lado = 1;
+const roTela = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; cv.width = cv.height = $('terra').width = $('terra').height = W * d; cx.setTransform(d, 0, 0, d, 0, 0); }); roTela.observe(cv);
+const olha = c => { segue = false; $('seguir').setAttribute('aria-pressed', false); alvo = [-c.lon, -c.lat * .85]; };
+const frente = ([lo, la]) => d3.geoDistance([lo, la], [-rot[0], -rot[1]]) < 1.5;
+$('seguir').onclick = () => { segue = true; $('seguir').setAttribute('aria-pressed', true); };
+$('verCasa').onclick = () => olha(casa);
+$('mais').onclick = () => zoom = Math.min(3, zoom * 1.35); $('menos').onclick = () => zoom = Math.max(1, zoom / 1.35);
+let pega = null;
+cv.onpointerdown = e => { pega = [e.clientX, e.clientY, ...rot]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => { if (!pega) return; const k = 75 / (W / 2 * zoom), dx = e.clientX - pega[0], dy = e.clientY - pega[1]; if (Math.hypot(dx, dy) < 4) return; segue = false; alvo = null; $('seguir').setAttribute('aria-pressed', false); rot = [pega[2] + dx * k, Math.max(-85, Math.min(85, pega[3] - dy * k))]; };
+cv.onpointerup = cv.onpointercancel = () => pega = null;
+
+const terra = $('terra'), globo = Globo(terra); let alta = false;
+const script = u => new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.body.append(e); });
+if (globo) script('terra-2k.js').then(() => globo.carrega(TERRA2)).catch(() => {});
+function nitidez() { // imagem de 4096 px só quando a tela ou o zoom pedem
+  if (alta || !globo?.pronto || globo.max < 4096 || terra.width * zoom < 1000) return; alta = true;
+  script('terra-4k.js').then(() => globo.carrega(TERRA4)).catch(() => {});
+}
+const raio = () => W * .455;
+function rotulo(s, texto, cor, t, esq) {
+  if (!frente([s.lon, s.lat])) return; const [x, y] = proj([s.lon, s.lat]); if (Math.hypot(x - W / 2, y - W / 2) > W * .45) return;
+  const pulso = calmo ? .5 : (t / 1600) % 1; cx.strokeStyle = cor; cx.lineWidth = 2; cx.globalAlpha = 1 - pulso; cx.beginPath(); cx.arc(x, y, 5 + pulso * 15, 0, 7); cx.stroke(); cx.globalAlpha = 1;
+  cx.fillStyle = cor; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.stroke();
+  cx.font = '700 14px Figtree,system-ui,sans-serif'; const l = cx.measureText(texto).width, e = esq ? x - l - 16 > W * .06 : x + l + 16 > W * .94; cx.textBaseline = 'middle'; cx.textAlign = e ? 'right' : 'left';
+  cx.lineWidth = 4; cx.strokeStyle = '#050a18d0'; cx.strokeText(texto, x + (e ? -13 : 13), y); cx.fillStyle = '#fff'; cx.fillText(texto, x + (e ? -13 : 13), y);
+}
+function desenha(t, o, p) {
+  const R = raio(), h = new Date(t), sol = [-((h.getUTCHours() + h.getUTCMinutes() / 60 + h.getUTCSeconds() / 3600) - 12) * 15, -23.4];
+  proj.translate([W / 2, W / 2]).scale(R * zoom).rotate(rot); cx.clearRect(0, 0, W, W);
+  if (globo?.pronto) { globo.desenha(rot, R * zoom * terra.width / W, sol, p / 1000); nitidez(); }
+  else { // reserva: sem WebGL ou enquanto as imagens chegam
+    cx.save(); cx.beginPath(); cx.arc(W / 2, W / 2, R, 0, 7); cx.clip();
+    const g = cx.createRadialGradient(W * .36, W * .3, W * .04, W / 2, W / 2, R); g.addColorStop(0, '#1c4a80'); g.addColorStop(1, '#061029'); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
+    cx.beginPath(); traco(LAND); cx.fillStyle = '#2f4a35'; cx.fill(); cx.beginPath(); traco(d3.geoCircle().center([sol[0] + 180, 23.4]).radius(90)()); cx.fillStyle = '#030a1c80'; cx.fill(); cx.restore();
+  }
+  cx.save(); cx.beginPath(); cx.arc(W / 2, W / 2, W * .47, 0, 7); cx.clip(); cx.lineCap = cx.lineJoin = 'round';
+  // rastro de pó dourado: some nas paradas mais antigas
+  const pts = rota.slice(Math.max(0, o.i - 5), o.i + 1).map(s => [s.lon, s.lat]); pts.push(pos);
+  for (let i = 1; i < pts.length; i++) { const f = i / (pts.length - 1), l = { type: 'LineString', coordinates: [pts[i - 1], pts[i]] };
+    for (const [w, c] of [[7, `rgba(255,190,90,${.13 * f})`], [1.8, `rgba(255,232,180,${.85 * f})`]]) { cx.beginPath(); traco(l); cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); } }
+  if (o.f > 0 && !calmo) { const vo = d3.geoInterpolate(pts[pts.length - 2], pos); for (let i = 0; i < 26; i++) { const q = vo(Math.max(0, 1 - i / 26 * Math.min(1, .9))); if (!frente(q)) continue; const [x, y] = proj(q), a = i * 2.4 + p / 500, k = 2 + i * .32; cx.globalAlpha = (.5 + .5 * Math.sin(p / 130 + i * 1.7)) * (1 - i / 30); cx.fillStyle = '#ffe9b8'; cx.beginPath(); cx.arc(x + Math.cos(a) * k, y + Math.sin(a * 1.3) * k, 1.5, 0, 7); cx.fill(); } cx.globalAlpha = 1; }
+  rota.forEach((s, i) => { if (s.polo || !frente([s.lon, s.lat])) return; const [x, y] = proj([s.lon, s.lat]), foi = i <= o.i; cx.beginPath(); cx.arc(x, y, foi ? 2.6 : 1.8, 0, 7); cx.fillStyle = foi ? '#ff5a4d' : '#ffffffb0'; cx.fill(); });
+  const prox = o.fase === 'noite' && o.para.polo ? null : o.entregando ? o.de : o.para;
+  if (prox && !prox.casa && !prox.polo) { const a = proj([prox.lon, prox.lat]), b = proj([casa.lon, casa.lat]); rotulo(prox, prox.n, '#ffb84d', p, Math.abs(a[1] - b[1]) < 20 && a[0] - b[0] < 0 && b[0] - a[0] < 140); rotulo(casa, casa.gps ? 'Você' : casa.n, '#ff3b4a', p + 500, Math.abs(a[1] - b[1]) < 20 && a[0] >= b[0] && a[0] - b[0] < 140); } else
+  rotulo(casa, casa.gps ? 'Você' : casa.n, '#ff3b4a', p + 500);
+  cx.restore();
+}
+
+/* ---------- quadro a quadro ---------- */
+const difAng = (a, b) => ((a - b + 540) % 360 + 360) % 360 - 180;
+let tAnt = tempo(), ultimo = 0, segundo = -1;
+function quadro(p) {
+  requestAnimationFrame(quadro);
+  if (p - ultimo < 30 || !W) return; const dt = Math.min(100, p - ultimo); ultimo = p;
+  let t = tempo(); if (sim && t >= rota[rota.length - 1].t) { aoVivo(); t = tempo(); }
+  const o = Rota.onde(rota, t), a = [o.de.lon, o.de.lat], b = [o.para.lon, o.para.lat];
+  const nova = o.f ? d3.geoInterpolate(a, b)(o.f) : a; pos = nova;
+  if (o.para !== o.de && !o.para.polo && !o.de.polo) lado = difAng(b[0], a[0]) >= 0 ? 1 : -1;
+  const vai = segue ? [-pos[0], -pos[1] * .75] : alvo;
+  if (vai && !pega) { const k = calmo ? 1 : 1 - Math.exp(-dt / 350); rot = [rot[0] + difAng(vai[0], rot[0]) * k, rot[1] + (vai[1] - rot[1]) * k]; }
+  desenha(t, o, p);
+  const el = $('treno'), ve = frente(pos), [x, y] = proj(pos), bal = calmo ? 0 : Math.sin(p / 420) * 4, lim = Math.hypot(x - W / 2, y - W / 2) < W * .47;
+  el.style.visibility = ve && lim ? '' : 'hidden';
+  el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight * 1.05 + bal}px) scaleX(${lado}) rotate(${calmo ? 0 : Math.sin(p / 900) * 2 - 3}deg)`;
+  if (rabo) { const q = proj(rabo.em); $('rab').style.left = q[0] + 'px'; $('rab').style.top = q[1] + 'px'; }
+  if (tAnt < minha.t && t >= minha.t) chegou(); tAnt = t;
+  const s = Math.floor(p / (sim ? 200 : 1000)); if (s !== segundo) { segundo = s; painel(); }
+}
+let paradaAnt = -1;
+function painel() {
+  const t = tempo(), o = Rota.onde(rota, t), A = $('agora'), forte = s => { const b = document.createElement('b'); b.textContent = s; return b; };
+  const nome = s => s.casa && casa.gps ? 'sua cidade' : s.n, falta = Math.max(0, rota[1].t - t);
+  if (o.fase === 'antes') A.replaceChildren('No Polo Norte, carregando o trenó. Ele sai em ', forte(quanto(rota[0].t - t)), '.');
+  else if (o.fase === 'fim') A.replaceChildren('Em casa, no Polo Norte, de pés para cima. ', forte('Feliz Natal!'));
+  else if (o.i === 0) A.replaceChildren('Decolou do Polo Norte. Primeira parada: ', forte(nome(o.para)), ' em ' + quanto(falta) + '.');
+  else if (o.para.polo) A.replaceChildren('Última entrega feita. Voltando para o ', forte('Polo Norte'), '.');
+  else if (o.entregando) A.replaceChildren('Agora em ', forte(nome(o.de)), `, entregando presentes. Depois vai para ${nome(o.para)}.`);
+  else A.replaceChildren(`Saiu de ${nome(o.de)}, a caminho de `, forte(nome(o.para)), `. Chega às ${hora(o.para.t)} no seu horário.`);
+  const d = minha.t - t, passa = d <= 0 && d > -3 * 60e3, onde = casa.gps ? 'aí' : 'em ' + casa.n;
+  $('hTit').textContent = passa ? 'Ele está passando agora' : d > 0 ? `Ele passa ${onde} às` : `Ele passou ${onde} às`;
+  $('hNum').textContent = hora(minha.t);
+  $('hSub').textContent = d > 0 ? `Faltam ${quanto(d)}. Tem que estar dormindo!` : passa ? 'Olhos fechados. Já!' : 'Olhe debaixo da árvore.';
+  const ini = rota[1].t, fim = rota[rota.length - 2].t, fr = Math.max(0, Math.min(1, (t - ini) / (fim - ini)));
+  $('pPres').textContent = numero(fr * 2.1e9); $('pPar').textContent = `${Math.max(0, Math.min(o.i, rota.length - 2))} de ${rota.length - 2}`;
+  $('pDist').textContent = numero(Rota.km({ lat: pos[1], lon: pos[0] }, casa)) + ' km';
+  if (o.i !== paradaAnt) { paradaAnt = o.i; lista(); if (o.i && tocando()) som.efeito('parada'); }
+  som?.voando(o.fase === 'noite');
+}
+function quanto(ms) { const s = Math.max(0, Math.floor(ms / 1e3)), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d ? `${d} d ${h} h` : h ? `${h} h ${dois(m)} min` : m ? `${m} min ${dois(s % 60)} s` : `${s} s`; }
+function aoVivo() { sim = null; tAnt = tempo(); $('rapida').textContent = 'Ver a noite toda em 2 minutos'; paradaAnt = -1; painel(); }
+$('rapida').onclick = () => { if (sim) return aoVivo(); sim = { t0: rota[0].t, p0: performance.now() }; tAnt = sim.t0; $('rapida').textContent = 'Voltar ao vivo'; $('seguir').click(); scrollTo({ top: 0 }); painel(); };
+
+/* ---------- chegada ---------- */
+function chegou() {
+  if ($('chegou').open) return;
+  $('chArte').innerHTML = treno(rabanadas >= 7); $('chTit').textContent = casa.gps ? 'Ele está aí em cima!' : `Ele chegou em ${casa.n}!`;
+  $('chTxt').textContent = sim ? `Ensaio geral: na noite de Natal isso acontece às ${hora(minha.t)}.` : 'Apague a luz, feche os olhos e nada de espiar. Se ouvir um sino no telhado, é ele.';
+  $('chOk').textContent = sim ? 'Continuar a viagem' : 'Já fui dormir!'; $('chegou').showModal(); nevasca = 1; if (tocando()) som.chegou();
+}
+$('chOk').onclick = () => $('chegou').close();
+$('chegou').onclose = () => { nevasca = 0; som?.segue(); };
+
+/* ---------- Rabugildo ---------- */
+let rabanadas = Math.min(7, +guarda('rabanadas') || 0), rabo = null, falaT;
+const ARTES = ['Virei a bússola do trenó. Boa sorte!', 'Dei nó no pisca-pisca das renas.', 'Troquei a etiqueta de todos os presentes.', 'Escondi o gorro do velhinho.', 'Passei farofa nas rédeas.', 'Escrevi “arroz com passas” em toda cartinha.', 'Troquei o sino por uma buzina.'];
+const PEGO = ['Ei! Tá, me dá essa rabanada.', 'Hum. Faltou canela. Quero outra.', 'Não estou sorrindo. É o frio.', 'Quem fez isso aqui? Pergunta séria.', 'Só paro porque estou de boca cheia.', 'Esse trenó até que é confortável…', 'Tá bom, eu ajudo! Mas eu vou na janela.'];
+function fala(s, ms = 4200) { const f = $('fala'); f.textContent = s; f.hidden = false; clearTimeout(falaT); falaT = setTimeout(() => f.hidden = true, ms); }
+function some() { if (!rabo) return; clearTimeout(rabo.t); rabo = null; $('rab').hidden = true; $('treno').classList.remove('gira'); }
+function apronta() {
+  if (rabo || rabanadas >= 7 || !W || document.hidden || $('chegou').open) return;
+  const an = Math.random() * 6.28, r = W * (.24 + Math.random() * .1), em = proj.invert([W / 2 + Math.cos(an) * r, W * .38 + Math.sin(an) * r * .5]); if (!em) return;
+  rabo = { em, t: setTimeout(() => { some(); if (tocando()) som.efeito('fugiu'); fala('Rá! Fugi. Ninguém pega o Rabugildo!'); }, 7000) };
+  $('rab').innerHTML = quati(false); $('rab').hidden = false; $('treno').classList.add('gira'); if (tocando()) som.efeito('apronta'); fala('Rabugildo: ' + ARTES[Math.floor(Math.random() * ARTES.length)], 6800);
+}
+$('rab').onclick = () => { some(); fala('Rabugildo: ' + PEGO[rabanadas], 5000); rabanadas++; guarda('rabanadas', rabanadas); if (tocando()) som.efeito(rabanadas >= 7 ? 'copiloto' : 'pegou'); estado(); };
+function estado() {
+  const fim = rabanadas >= 7; $('retrato').innerHTML = quati(fim); $('treno').innerHTML = treno(fim);
+  $('prato').innerHTML = Array.from({ length: 7 }, (_, i) => `<li${i < rabanadas ? ' class="ok"' : ''}></li>`).join('');
+  $('qNum').textContent = fim ? '7 de 7 rabanadas: Rabugildo promovido a copiloto' : `${rabanadas} de 7 rabanadas`;
+  $('qTit').textContent = fim ? 'Rabugildo agora é copiloto' : 'Cuidado com o Rabugildo';
+  if (fim) $('qTxt').textContent = 'Era fome. De barriga cheia, ele desenrolou o pisca-pisca, devolveu a bússola e pediu carona. Repare no trenó: ele está lá atrás, junto dos presentes, fingindo que não gosta.';
+  else if (!estado.txt) estado.txt = $('qTxt').textContent; else $('qTxt').textContent = estado.txt;
+  $('chamar').hidden = fim; $('zerar').hidden = !fim;
+}
+estado.txt = $('qTxt').textContent; estado();
+$('zerar').onclick = () => { rabanadas = 0; guarda('rabanadas', 0); estado(); };
+$('chamar').onclick = () => { $('palco').scrollIntoView({ block: 'center' }); setTimeout(apronta, calmo ? 100 : 700); };
+setTimeout(apronta, 6000); setInterval(apronta, 22000);
+
+/* ---------- roteiro ---------- */
+const OI = { Samoa: 'Manuia le Kerisimasi', Tonga: 'Kilisimasi Fiefia', 'Nova Zelândia': 'Meri Kirihimete', Austrália: 'Merry Christmas', Japão: 'Merī Kurisumasu', 'Coreia do Sul': 'Meri Keuriseumaseu', China: 'Shèngdàn kuàilè', Filipinas: 'Maligayang Pasko', Indonésia: 'Selamat Natal', Vietnã: 'Giáng sinh vui vẻ', Quênia: 'Krismasi Njema', Grécia: 'Kalá Christoúgenna', Finlândia: 'Hyvää joulua', Ucrânia: 'Shchaslyvoho Rizdva', Angola: 'Feliz Natal', Itália: 'Buon Natale', Alemanha: 'Frohe Weihnachten', Suécia: 'God Jul', França: 'Joyeux Noël', Senegal: 'Joyeux Noël', 'Nova Caledônia': 'Joyeux Noël', Portugal: 'Feliz Natal', 'Cabo Verde': 'Feliz Natal', Brasil: 'Feliz Natal', 'Reino Unido': 'Merry Christmas', 'Estados Unidos': 'Merry Christmas', Canadá: 'Merry Christmas', Islândia: 'Gleðileg jól', Groenlândia: 'Juullimi pilluarit', Havaí: 'Mele Kalikimaka' };
+for (const p of ['Espanha', 'Argentina', 'Uruguai', 'Chile', 'Peru', 'Colômbia', 'Cuba', 'México', 'Guatemala', 'Venezuela', 'Bolívia', 'Paraguai', 'Rep. Dominicana']) OI[p] = 'Feliz Navidad';
+let tudo = false;
+function lista() {
+  const i = Rota.onde(rota, tempo()).i, pts = rota.map((s, k) => ({ s, k })).filter(x => !x.s.polo);
+  const ini = Math.max(0, Math.min(pts.length - 12, i - 2)), vis = tudo ? pts : pts.slice(ini, ini + 12);
+  $('rTxt').textContent = `Horários no relógio de ${casa.gps ? 'onde você está' : casa.n}. Toque numa parada para vê-la no globo.`;
+  $('lista').innerHTML = vis.map(({ s, k }) => `<li class="${k === i ? 'aqui' : s.casa ? 'casa' : k < i ? 'foi' : ''}"><button type="button" data-k="${k}"><span class="num">${hora(s.t)}</span><span>${s.casa && casa.gps ? 'Sua localização' : s.n}</span><small>${s.casa && casa.gps ? 'Feliz Natal!' : s.p + (OI[s.p] ? ': ' + OI[s.p] : '')}</small></button></li>`).join('');
+}
+$('lista').onclick = e => { const b = e.target.closest('button'); if (!b) return; olha(rota[b.dataset.k]); $('palco').scrollIntoView({ block: 'center' }); };
+$('todas').onclick = () => { tudo = !tudo; $('todas').textContent = tudo ? 'Mostrar só as próximas' : 'Mostrar todas as paradas'; lista(); };
+
+/* ---------- cartinha ---------- */
+const RESP = ['Conferi duas vezes a lista e o seu nome brilha. Continue assim!', 'O “quase” foi por causa daquela louça na pia. Eu vi. Mesmo assim, está valendo!', 'O Rabugildo falou bem de você, o que me preocupa. Ajude na ceia e ficamos quites.'];
+const tela = document.createElement('canvas'); tela.width = 1080; tela.height = 1350; const c2 = tela.getContext('2d');
+const imagem = h => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = h; });
+function texto(s, x, y, larg, lh, max) { let l = '', n = 0; for (const p of s.split(/\s+/)) { let w = p; while (c2.measureText(w).width > larg) w = w.slice(0, -1); const u = l ? l + ' ' + w : w; if (c2.measureText(u).width > larg && l) { c2.fillText(l, x, y + n++ * lh); l = w; if (n === max) return y + n * lh; } else l = u; } c2.fillText(l, x, y + n * lh); return y + (n + 1) * lh; }
+let vez = 0;
+async function cartao() {
+  const v = ++vez, arte = await imagem(ARTE[rabanadas >= 7 ? 'trenoQuati' : 'treno']); if (v !== vez) return;
+  const D = '800 {}px Grandstander,"Trebuchet MS",sans-serif', T = '600 {}px Figtree,system-ui,sans-serif', f = (m, n) => c2.font = m.replace('{}', n), c = c2;
+  c.fillStyle = '#fff3e2'; c.fillRect(0, 0, 1080, 1350); c.fillStyle = '#0b1a33'; c.fillRect(0, 0, 1080, 500);
+  c.fillStyle = '#ffffff'; for (let i = 0; i < 70; i++) { c.beginPath(); c.arc(i * 397 % 1080, i * 211 % 470, 2 + i % 4, 0, 7); c.fill(); }
+  c.fillStyle = '#c9efe4'; c.beginPath(); c.arc(540, 1080, 700, 0, 7); c.save(); c.beginPath(); c.rect(0, 0, 1080, 500); c.clip(); c.beginPath(); c.arc(540, 1080, 700, 0, 7); c.fill(); c.restore();
+  c.drawImage(arte, 50, 20, 980, 980 * arte.height / arte.width);
+  for (let i = 0; i < 28; i++) { c.fillStyle = i % 2 ? '#fff3e2' : '#c41f2d'; c.fillRect(i * 40, 500, 40, 18); }
+  const nome = $('nome').value.trim() || 'você que está lendo', ped = $('pedido').value.trim(); c.fillStyle = '#4a0d2b'; c.textBaseline = 'top';
+  f(D, 76); let y = texto(`Para ${nome}`, 80, 585, 920, 84, 2) + 18; f(T, 42);
+  y = texto(ped ? `Recebi seu pedido: ${ped.replace(/[.!]+$/, '')}. Já está com os duendes.` : 'Sua cartinha está em branco. Conte o que você quer de Natal!', 80, y, 920, 56, 4) + 18;
+  y = texto(RESP[$('fui').value], 80, y, 920, 56, 3) + 24;
+  c.fillStyle = '#c41f2d'; f(D, 50); texto(casa.gps ? `Passo aí às ${hora(minha.t)}. Durma cedo!` : `Passo em ${casa.n} às ${hora(minha.t)}. Durma cedo!`, 80, y, 920, 58, 2);
+  c.fillStyle = '#4a0d2b'; f(D, 44); c.fillText('Papai Noel', 80, 1262); c.textAlign = 'right'; f(T, 30); c.fillText('Polo Norte, Natal de ' + new Date(minha.t).getUTCFullYear(), 1000, 1272); c.textAlign = 'left';
+  $('cartao').src = tela.toDataURL('image/png');
+}
+for (const i of ['nome', 'pedido', 'fui']) { const g = guarda(i); if (g !== null && g !== undefined) $(i).value = g; $(i).addEventListener('input', () => { guarda(i, $(i).value); cartao(); }); }
+if (!$('fui').value) $('fui').value = '0';
+$('form').onsubmit = e => e.preventDefault();
+const blob = () => new Promise(r => tela.toBlob(r, 'image/png')), avisa = s => $('cAviso').textContent = s;
+if (noClaude) window.claude?.use?.('downloads')?.then(d => { if (!d) return; $('baixar').hidden = false; $('baixar').onclick = async () => { try { await d.save({ filename: 'carta-papai-noel.png', data: await blob() }); avisa('Cartão salvo.'); } catch { avisa('O cartão não foi salvo. Você pode segurar o dedo na imagem.'); } }; }).catch(() => {});
+else {
+  $('baixar').hidden = false; $('baixar').onclick = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = 'carta-papai-noel.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  if (navigator.canShare?.({ files: [new File([], 'a.png', { type: 'image/png' })] })) { $('mandar').hidden = false; $('mandar').onclick = async () => { try { await navigator.share({ files: [new File([await blob()], 'carta-papai-noel.png', { type: 'image/png' })], text: 'Minha carta do Papai Noel!' }); } catch {} }; }
+}
+$('copiar').onclick = async () => { const link = noClaude ? '' : ' ' + location.href.split('#')[0]; try { await navigator.clipboard.writeText(`O Papai Noel passa ${casa.gps ? 'aqui' : 'em ' + casa.n} às ${hora(minha.t)}! Veja onde ele está agora e ajude a pegar o Rabugildo.${link}`); avisa(noClaude ? 'Convite copiado. Cole junto o link desta página.' : 'Convite copiado, com o link.'); } catch { avisa('Seu navegador não deixou copiar.'); } };
+
+/* ---------- som ---------- */
+// O navegador só libera áudio depois de um toque: o som começa na primeira interação com a página.
+let som = null, querSom = guarda('som') !== '0';
+const tocando = () => som && querSom;
+function rotuloSom() { $('som').classList.toggle('mini', !!som || !querSom); $('som').classList.toggle('mudo', !querSom); $('som').setAttribute('aria-label', querSom && som ? 'Desligar o som' : 'Ligar o som'); $('somTxt').textContent = !querSom ? 'Sem som' : som ? 'Som ligado' : 'Toque para ouvir'; }
+async function ligaSom() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { som ||= CriaSom(new AC()); som.voando(Rota.onde(rota, tempo()).fase === 'noite'); await som.liga(); } catch { som = null; } rotuloSom();
+}
+$('som').onclick = () => { if (querSom && !som) return ligaSom(); querSom = !querSom; guarda('som', querSom ? '1' : '0'); if (querSom) ligaSom(); else som?.desliga(); rotuloSom(); };
+function primeiro(e) { if (som || !querSom) return; if (e.target.closest?.('#som') || (e.type === 'keydown' && ['Tab', 'Escape', 'Shift'].includes(e.key))) return; ligaSom(); }
+for (const ev of ['pointerup', 'keydown']) addEventListener(ev, primeiro, true);
+document.addEventListener('visibilitychange', () => { if (!tocando()) return; if (document.hidden) som.desliga(); else som.liga().catch(() => {}); });
+addEventListener('click', e => { const b = e.target.closest?.('button'); if (b && b.id !== 'rab' && b.id !== 'som' && tocando()) som.efeito(b.id === 'rapida' ? 'decola' : 'toque'); });
+rotuloSom();
+
+/* ---------- estrelas ---------- */
+const ceu = $('ceu'), roCeu = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1), w = ceu.clientWidth, h = ceu.clientHeight, c = ceu.getContext('2d'); ceu.width = w * d; ceu.height = h * d; c.scale(d, d); let s = 9; const a = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0, n = w * h / 1500; i < n; i++) { const m = a() ** 6; c.globalAlpha = .25 + a() * .6; c.fillStyle = ['#fff', '#cfe0ff', '#ffe9cf'][Math.floor(a() * 3)]; c.beginPath(); c.arc(a() * w, a() * h, .4 + m * 1.3, 0, 7); c.fill(); } }); roCeu.observe(ceu);
+
+/* ---------- neve ---------- */
+let nevasca = 0; const nv = $('neve'), nc = nv.getContext('2d'), flocos = Array.from({ length: 110 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .02 + Math.random() * .05, i }));
+const roNeve = new ResizeObserver(() => { nv.width = innerWidth; nv.height = innerHeight; if (calmo) neva(0); }); roNeve.observe(document.documentElement);
+function neva(dt) { nc.clearRect(0, 0, nv.width, nv.height); nc.fillStyle = '#ffffff80'; for (const f of flocos) { if (!nevasca && f.i > 28) break; f.y = (f.y + f.v * dt * (nevasca ? 2.5 : 1)) % 1; nc.beginPath(); nc.arc((f.x + Math.sin(f.y * 9 + f.i) * .012) * nv.width, f.y * nv.height, f.r, 0, 7); nc.fill(); } }
+let nAnt = 0; if (!calmo) requestAnimationFrame(function cai(p) { requestAnimationFrame(cai); if (p - nAnt < 32) return; neva(Math.min(.1, (p - nAnt) / 1e3)); nAnt = p; });
+
+opcoes(); painel(); lista(); cartao(); document.fonts?.ready.then(cartao); Promise.all([document.fonts?.load('800 40px Grandstander'), document.fonts?.load('600 40px Figtree')]).then(cartao).catch(() => {});
+requestAnimationFrame(quadro);
+}</script>
+</body>
+</html>
