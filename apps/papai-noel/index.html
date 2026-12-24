@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cadê o Papai Noel?</title>
-<meta name="claude:search" content="Rastreador do Papai Noel em português, ao vivo na noite de Natal. Um globo de biscoito mostra o trenó cidade por cidade; a pessoa escolhe a cidade dela e vê a que horas ele passa. Tem também um jogo de pegar o Rabugildo, um quati ranzinza que atrapalha a viagem, e uma cartinha com resposta em imagem. Santa tracker, contagem regressiva de Natal.">
-<meta name="theme-color" content="#4a0d2b">
+<meta name="claude:search" content="Rastreador do Papai Noel em português, ao vivo na noite de Natal. A Terra vista do espaço, à noite e com as luzes das cidades, mostra o trenó cidade por cidade; a pessoa escolhe a cidade dela e vê a que horas ele passa. Tem também um jogo de pegar o Rabugildo, um quati ranzinza que atrapalha a viagem, e uma cartinha com resposta em imagem. Santa tracker, contagem regressiva de Natal.">
+<meta name="theme-color" content="#050a18">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark;--vinho:#4a0d2b;--fundo:#36081f;--menta:#c9efe4;--creme:#fff3e2;--verm:#c41f2d;--bisc:#b5652b;--rosa:#ffb9c0}
@@ -29,18 +29,20 @@ label{display:block;font-weight:700;margin-bottom:6px}
 #neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* abertura */
+#topo{background:radial-gradient(90% 80% at 30% 45%,#10234a 0,transparent 70%),linear-gradient(#050a18 60%,#0b1430)}
+#ceu{position:absolute;inset:0;width:100%;height:100%}#topo .in{position:relative}
 #topo{padding-block:clamp(16px,2.5vw,32px) clamp(30px,4vw,56px)}
 #topo .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(20px,4vw,56px);grid-template-areas:"g t" "g i";grid-template-rows:auto 1fr}
 #topo header{grid-area:t;align-self:end;padding-top:12px}
 #info{grid-area:i;display:grid;gap:18px;align-content:start}
 #palco{grid-area:g;align-self:center}
 #globo{position:relative;width:100%;aspect-ratio:1;max-width:640px;margin:auto}
-#globo canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;border-radius:50%}
-#treno{position:absolute;left:0;top:0;width:clamp(120px,26%,168px);pointer-events:none;will-change:transform}
-#treno svg{display:block;width:100%;overflow:visible}
-#treno.gira svg{animation:gira 1.1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
-#rab{position:absolute;width:96px;height:96px;margin:-48px;padding:0;border-radius:50%;background:none;animation:pula .5s ease-out}
-#rab:hover{background:none}#rab svg{width:100%;height:100%;display:block;overflow:visible}
+#globo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}#mapa{touch-action:pan-y;cursor:grab}
+#treno{position:absolute;left:0;top:0;width:clamp(170px,42%,270px);pointer-events:none;will-change:transform}
+#treno img{display:block;width:100%}
+#treno.gira img{animation:gira 1.1s ease-in-out infinite}@keyframes gira{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+#rab{position:absolute;width:112px;height:112px;margin:-56px;padding:0;border-radius:50%;background:none;animation:pula .5s ease-out}
+#rab:hover{background:none}#rab img,#retrato img,#chArte img{display:block;width:100%}
 @keyframes pula{0%{transform:scale(0)}70%{transform:scale(1.2)}}
 #fala{position:absolute;left:4%;right:4%;bottom:1%;margin:auto;width:fit-content;max-width:420px;background:var(--creme);color:var(--vinho);border-radius:18px;padding:12px 18px;font-weight:600;text-align:center;line-height:1.35}
 #palco .row{justify-content:center;margin-top:12px}
@@ -54,7 +56,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
 /* Rabugildo */
 #quati{background:var(--menta);color:var(--vinho)}#quati :focus-visible{outline-color:var(--vinho)}
 #quati .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
-#retrato svg{width:100%;max-width:300px;display:block;margin:auto;overflow:visible}
+#retrato img{max-width:320px;margin:auto}
 #quati p{margin-block:14px}
 #prato{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
 #prato li{width:52px;height:40px;border-radius:16px 16px 12px 12px;border:2px dashed #4a0d2b66}
@@ -79,12 +81,12 @@ label{display:block;font-weight:700;margin-bottom:6px}
 footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:var(--rosa)}
 
 #chegou{border:0;padding:32px 26px;border-radius:30px;background:var(--creme);color:var(--vinho);width:min(460px,calc(100vw - 32px));text-align:center}
-#chegou::backdrop{background:#36081fd9}#chegou p{margin:14px auto 20px}#chArte{background:var(--vinho);border-radius:18px;padding:14px;margin-bottom:22px}#chegou svg{width:260px;max-width:100%}
+#chegou::backdrop{background:#36081fd9}#chegou p{margin:14px auto 20px}#chArte{background:#0b1a33;border-radius:18px;padding:14px;margin-bottom:22px}
 #chegou button{background:var(--verm);color:#fff}
 @media(max-width:760px){
  #topo .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "i";grid-template-rows:none;gap:14px}
- #globo{max-width:min(100%,58vh)}#palco .row button{padding-inline:14px;font-size:15px}
- #quati .in,#carta .in{grid-template-columns:minmax(0,1fr)}#retrato svg{max-width:210px}
+ #globo{max-width:min(100%,58vh)}#palco .row{gap:7px}#palco .row button{padding-inline:12px;font-size:14px}#rab{width:88px;height:88px;margin:-44px}
+ #quati .in,#carta .in{grid-template-columns:minmax(0,1fr)}#retrato img{max-width:220px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -92,11 +94,12 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
 <body>
 <canvas id="neve" aria-hidden="true"></canvas>
 <main>
-<section class="band" id="topo"><div class="in">
+<section class="band" id="topo"><canvas id="ceu" aria-hidden="true"></canvas><div class="in">
   <header><h1>Cadê o Papai Noel?</h1><p id="agora">Procurando o trenó…</p></header>
   <div id="palco">
     <div id="globo">
-      <canvas id="mapa" role="img" aria-label="Globo de biscoito com a posição do trenó. Arraste para girar."></canvas>
+      <canvas id="terra" aria-hidden="true"></canvas>
+      <canvas id="mapa" role="img" aria-label="A Terra vista do espaço, com a posição do trenó. Arraste para girar."></canvas>
       <div id="treno" aria-hidden="true"></div>
       <button id="rab" type="button" aria-label="Pegar o Rabugildo" hidden></button>
       <p id="fala" role="status" hidden></p>
@@ -147,7 +150,7 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
   <img id="cartao" alt="Cartão com a resposta do Papai Noel">
 </div></section>
 </main>
-<footer><div class="in">*Conta dos duendes, sem auditoria. O trenó chega a cada cidade na virada para 25 de dezembro, no horário de lá. Contorno dos continentes: Natural Earth.</div></footer>
+<footer><div class="in">*Conta dos duendes, sem auditoria. O trenó chega a cada cidade na virada para 25 de dezembro, no horário de lá. Imagens da Terra: NASA Blue Marble e Black Marble. Nuvens ilustrativas.</div></footer>
 
 <dialog id="chegou"><div id="chArte"></div><h2 id="chTit"></h2><p id="chTxt"></p><button id="chOk" type="button">Já fui dormir!</button></dialog>
 
@@ -155,31 +158,15 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
 <script src="land.js"></script>
 <script src="rota.js"></script>
+<script src="globo.js"></script>
+<script src="arte.js"></script>
 <script>{
 const $ = i => document.getElementById(i), H = 3600e3, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem('noel-' + k); localStorage.setItem('noel-' + k, v); } catch { return null; } };
 const dois = n => String(n).padStart(2, '0'), numero = n => Math.round(n).toLocaleString('pt-BR');
 
 /* ---------- desenhos ---------- */
-const rena = x => `<g transform="translate(${x})"><path d="M14 45 6 61M20 46 27 62M39 45 33 62M43 43 54 58" stroke="#6b3514" stroke-width="4" stroke-linecap="round"/><path d="M10 38q-5-3-4-8" stroke="#fff3e2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M9 40q0-10 14-9 11 2 17-3l7-13 9 3-3 13q-2 17-14 17H20Q9 48 9 40Z" fill="#9a5424"/><path d="M12 45q15 5 32-2-3 6-9 5H20q-6 0-8-3Z" fill="#7a3d17"/><path d="M45 17q2-9 11-7l9 6q2 6-5 6l-9 1Z" fill="#9a5424"/><circle cx="66" cy="18" r="3.4" fill="#e5262f"/><circle cx="56" cy="14" r="1.6" fill="#36081f"/><path d="M49 10Q45 2 38 2M46 5l1-6M53 9q0-7 5-11M54 4l-5-4" stroke="#fff3e2" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="m40 28 10 5" stroke="#e5262f" stroke-width="4"/></g>`;
-const treno = carona => `<svg viewBox="-4 -12 234 90"><path d="M88 42Q130 30 210 32" stroke="#fff3e2" stroke-width="2" fill="none"/>${rena(98)}${rena(160)}
-<path d="M12 70h74q14 0 12-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 58v11M72 58v11" stroke="#fff" stroke-width="4"/>
-<path d="M8 38Q0 14 18 6q17-5 20 14 1 12-6 18Z" fill="#7fb8a8"/><path d="m16 8 4-9 6 8" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 7Q22 24 27 38" stroke="#fff" stroke-width="3" fill="none"/>
-${carona ? `<g transform="translate(2 -14) scale(.26)">${corpo(true)}</g>` : ''}
-<path d="M42 44Q40 20 58 19q17 1 19 25Z" fill="#c41f2d"/><path d="M60 26q12 3 26 8" stroke="#c41f2d" stroke-width="8" stroke-linecap="round"/><circle cx="87" cy="35" r="4.5" fill="#fff"/>
-<circle cx="61" cy="13" r="10" fill="#f0b48d"/><path d="M52 14q3 15 14 14 9-3 6-13-10 5-20-1Z" fill="#fff"/><path d="M50 9Q51-7 62-7q9 1 11 15Z" fill="#c41f2d"/><path d="M56-6Q44-9 41 3" stroke="#c41f2d" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="41" cy="5" r="4.5" fill="#fff"/><path d="M50 8h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="67" cy="13" r="1.6" fill="#36081f"/>
-<path d="M4 34q14 8 40 6 22-1 40-3 9-2 9-10 7 24-10 33H22Q6 58 4 34Z" fill="#e5262f"/><path d="M8 48q34 9 82-4-3 11-9 16H22Q12 58 8 48Z" fill="#a81624"/><path d="M4 34q14 8 40 6 22-1 40-3 9-2 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
-function corpo(feliz) { return `
-<path d="M146 178q50 4 44-46-6-40-28-52" stroke="#8a4a20" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M146 178q50 4 44-46-6-40-28-52" stroke="#3d1a12" stroke-width="24" fill="none" stroke-dasharray="14 18"/>
-<path d="M50 200q-4-72 50-74 54 2 50 74Z" fill="#a85a28"/><path d="M76 200q-4-46 24-48 28 2 24 48Z" fill="#f2cf9b"/>
-<circle cx="56" cy="38" r="15" fill="#8a4a20"/><circle cx="144" cy="38" r="15" fill="#8a4a20"/><circle cx="56" cy="39" r="7" fill="#f2cf9b"/><circle cx="144" cy="39" r="7" fill="#f2cf9b"/>
-<path d="M44 74q0-50 56-50t56 50q0 28-28 42-28 24-56 0-28-14-28-42Z" fill="#a85a28"/>
-<path d="M50 74q10-26 38-14l6 34-22 12q-24-10-22-32ZM150 74q-10-26-38-14l-6 34 22 12q24-10 22-32Z" fill="#3d1a12"/>
-<path d="M88 66q12-8 24 0l8 48q-2 18-20 18t-20-18Z" fill="#f2cf9b"/><ellipse cx="100" cy="112" rx="15" ry="11" fill="#2b100d"/><ellipse cx="95" cy="108" rx="4" ry="2.4" fill="#fff"/>
-${feliz ? `<path d="M62 80q9-13 19 0M119 80q10-13 19 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M86 126q14 13 28 0" stroke="#2b100d" stroke-width="4" fill="none" stroke-linecap="round"/>`
-: `<circle cx="72" cy="80" r="10" fill="#fff"/><circle cx="128" cy="80" r="10" fill="#fff"/><circle cx="75" cy="82" r="4.5" fill="#2b100d"/><circle cx="125" cy="82" r="4.5" fill="#2b100d"/><path d="m56 62 29 12M144 62l-29 12" stroke="#2b100d" stroke-width="7" stroke-linecap="round"/><path d="M87 131q13-9 26 0" stroke="#2b100d" stroke-width="4" fill="none" stroke-linecap="round"/>`}
-<path d="M56 136q44 26 88 0l4 17q-48 26-96 0Z" fill="#6a3fa0"/><path d="m116 156 22-4 6 40-24 3Z" fill="#6a3fa0"/><path d="m119 174 23-4M121 185l23-4" stroke="#fff3e2" stroke-width="4"/>`; }
-const quati = f => `<svg viewBox="0 0 210 205" aria-hidden="true">${corpo(f)}</svg>`;
+const treno = carona => `<img src="${ARTE[carona ? 'trenoQuati' : 'treno']}" alt="">`, quati = feliz => `<img src="${ARTE[feliz ? 'feliz' : 'bravo']}" alt="">`;
 
 /* ---------- cidade e relógio ---------- */
 const cidades = [...Rota.PARADAS, ...Rota.EXTRAS], zona = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
@@ -214,9 +201,9 @@ if (navigator.geolocation && !noClaude && isSecureContext && (!politica || polit
 }
 
 /* ---------- globo ---------- */
-const cv = $('mapa'), cx = cv.getContext('2d'), proj = d3.geoOrthographic().clipAngle(90).precision(.6), traco = d3.geoPath(proj, cx), malha = d3.geoGraticule10();
+const cv = $('mapa'), cx = cv.getContext('2d'), proj = d3.geoOrthographic().clipAngle(90).precision(.6), traco = d3.geoPath(proj, cx);
 let W = 0, zoom = 1, segue = true, rot = [40, 10], alvo = null, pos = [0, 89], lado = 1;
-const roTela = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; cv.width = cv.height = W * d; cx.setTransform(d, 0, 0, d, 0, 0); }); roTela.observe(cv);
+const roTela = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; cv.width = cv.height = $('terra').width = $('terra').height = W * d; cx.setTransform(d, 0, 0, d, 0, 0); }); roTela.observe(cv);
 const olha = c => { segue = false; $('seguir').setAttribute('aria-pressed', false); alvo = [-c.lon, -c.lat * .85]; };
 const frente = ([lo, la]) => d3.geoDistance([lo, la], [-rot[0], -rot[1]]) < 1.5;
 $('seguir').onclick = () => { segue = true; $('seguir').setAttribute('aria-pressed', true); };
@@ -227,24 +214,41 @@ cv.onpointerdown = e => { pega = [e.clientX, e.clientY, ...rot]; cv.setPointerCa
 cv.onpointermove = e => { if (!pega) return; const k = 75 / (W / 2 * zoom), dx = e.clientX - pega[0], dy = e.clientY - pega[1]; if (Math.hypot(dx, dy) < 4) return; segue = false; alvo = null; $('seguir').setAttribute('aria-pressed', false); rot = [pega[2] + dx * k, Math.max(-85, Math.min(85, pega[3] - dy * k))]; };
 cv.onpointerup = cv.onpointercancel = () => pega = null;
 
-function desenha(t, o) {
-  const R = W / 2 - 4; proj.translate([W / 2, W / 2]).scale(R * zoom).rotate(rot);
-  cx.clearRect(0, 0, W, W); cx.save(); cx.beginPath(); cx.arc(W / 2, W / 2, R, 0, 7); cx.clip();
-  const g = cx.createRadialGradient(W * .34, W * .28, W * .05, W / 2, W / 2, W * .56); g.addColorStop(0, '#e4faf3'); g.addColorStop(1, '#8fd0c2'); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
-  cx.beginPath(); traco(malha); cx.strokeStyle = '#ffffff55'; cx.lineWidth = 1; cx.stroke();
-  cx.lineJoin = 'round'; cx.save(); cx.translate(0, 5); cx.beginPath(); traco(LAND); cx.fillStyle = '#2f7f75'; cx.fill(); cx.restore();
-  cx.beginPath(); traco(LAND); cx.fillStyle = '#b5652b'; cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2.6; cx.stroke();
-  const h = new Date(t), sol = -((h.getUTCHours() + h.getUTCMinutes() / 60) - 12) * 15;
-  cx.beginPath(); traco(d3.geoCircle().center([sol + 180, 23.4]).radius(90)()); cx.fillStyle = '#0a3a6078'; cx.fill();
-  const ate = o.i, trilha = rota.slice(Math.max(0, ate - 7), ate + 1).map(s => [s.lon, s.lat]); trilha.push(pos);
-  cx.beginPath(); traco({ type: 'LineString', coordinates: trilha }); cx.setLineDash([2, 8]); cx.lineCap = 'round'; cx.strokeStyle = '#fff'; cx.lineWidth = 4; cx.stroke(); cx.setLineDash([]);
-  rota.forEach((s, i) => { if (s.polo || !frente([s.lon, s.lat])) return; const [x, y] = proj([s.lon, s.lat]); cx.beginPath(); cx.arc(x, y, i <= ate ? 4 : 3, 0, 7); cx.fillStyle = i <= ate ? '#e5262f' : '#fff3e2'; cx.fill(); });
-  if (frente([casa.lon, casa.lat])) {
-    const [x, y] = proj([casa.lon, casa.lat]); cx.fillStyle = '#6a3fa0'; cx.strokeStyle = '#fff'; cx.lineWidth = 3;
-    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - 11, y - 14); cx.lineTo(x - 11, y - 25); cx.lineTo(x, y - 36); cx.lineTo(x + 11, y - 25); cx.lineTo(x + 11, y - 14); cx.closePath(); cx.stroke(); cx.fill();
-    cx.fillStyle = '#ffe08a'; cx.fillRect(x - 4, y - 24, 8, 8);
+const terra = $('terra'), globo = Globo(terra); let alta = false;
+const script = u => new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.body.append(e); });
+if (globo) script('terra-2k.js').then(() => globo.carrega(TERRA2)).catch(() => {});
+function nitidez() { // imagem de 4096 px só quando a tela ou o zoom pedem
+  if (alta || !globo?.pronto || globo.max < 4096 || terra.width * zoom < 1000) return; alta = true;
+  script('terra-4k.js').then(() => globo.carrega(TERRA4)).catch(() => {});
+}
+const raio = () => W * .455;
+function rotulo(s, texto, cor, t, esq) {
+  if (!frente([s.lon, s.lat])) return; const [x, y] = proj([s.lon, s.lat]); if (Math.hypot(x - W / 2, y - W / 2) > W * .45) return;
+  const pulso = calmo ? .5 : (t / 1600) % 1; cx.strokeStyle = cor; cx.lineWidth = 2; cx.globalAlpha = 1 - pulso; cx.beginPath(); cx.arc(x, y, 5 + pulso * 15, 0, 7); cx.stroke(); cx.globalAlpha = 1;
+  cx.fillStyle = cor; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.stroke();
+  cx.font = '700 14px Figtree,system-ui,sans-serif'; const l = cx.measureText(texto).width, e = esq ? x - l - 16 > W * .06 : x + l + 16 > W * .94; cx.textBaseline = 'middle'; cx.textAlign = e ? 'right' : 'left';
+  cx.lineWidth = 4; cx.strokeStyle = '#050a18d0'; cx.strokeText(texto, x + (e ? -13 : 13), y); cx.fillStyle = '#fff'; cx.fillText(texto, x + (e ? -13 : 13), y);
+}
+function desenha(t, o, p) {
+  const R = raio(), h = new Date(t), sol = [-((h.getUTCHours() + h.getUTCMinutes() / 60 + h.getUTCSeconds() / 3600) - 12) * 15, -23.4];
+  proj.translate([W / 2, W / 2]).scale(R * zoom).rotate(rot); cx.clearRect(0, 0, W, W);
+  if (globo?.pronto) { globo.desenha(rot, R * zoom * terra.width / W, sol, p / 1000); nitidez(); }
+  else { // reserva: sem WebGL ou enquanto as imagens chegam
+    cx.save(); cx.beginPath(); cx.arc(W / 2, W / 2, R, 0, 7); cx.clip();
+    const g = cx.createRadialGradient(W * .36, W * .3, W * .04, W / 2, W / 2, R); g.addColorStop(0, '#1c4a80'); g.addColorStop(1, '#061029'); cx.fillStyle = g; cx.fillRect(0, 0, W, W);
+    cx.beginPath(); traco(LAND); cx.fillStyle = '#2f4a35'; cx.fill(); cx.beginPath(); traco(d3.geoCircle().center([sol[0] + 180, 23.4]).radius(90)()); cx.fillStyle = '#030a1c80'; cx.fill(); cx.restore();
   }
-  cx.restore(); cx.beginPath(); cx.arc(W / 2, W / 2, R, 0, 7); cx.strokeStyle = '#fff'; cx.lineWidth = 6; cx.stroke();
+  cx.save(); cx.beginPath(); cx.arc(W / 2, W / 2, W * .47, 0, 7); cx.clip(); cx.lineCap = cx.lineJoin = 'round';
+  // rastro de pó dourado: some nas paradas mais antigas
+  const pts = rota.slice(Math.max(0, o.i - 5), o.i + 1).map(s => [s.lon, s.lat]); pts.push(pos);
+  for (let i = 1; i < pts.length; i++) { const f = i / (pts.length - 1), l = { type: 'LineString', coordinates: [pts[i - 1], pts[i]] };
+    for (const [w, c] of [[7, `rgba(255,190,90,${.13 * f})`], [1.8, `rgba(255,232,180,${.85 * f})`]]) { cx.beginPath(); traco(l); cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); } }
+  if (o.f > 0 && !calmo) { const vo = d3.geoInterpolate(pts[pts.length - 2], pos); for (let i = 0; i < 26; i++) { const q = vo(Math.max(0, 1 - i / 26 * Math.min(1, .9))); if (!frente(q)) continue; const [x, y] = proj(q), a = i * 2.4 + p / 500, k = 2 + i * .32; cx.globalAlpha = (.5 + .5 * Math.sin(p / 130 + i * 1.7)) * (1 - i / 30); cx.fillStyle = '#ffe9b8'; cx.beginPath(); cx.arc(x + Math.cos(a) * k, y + Math.sin(a * 1.3) * k, 1.5, 0, 7); cx.fill(); } cx.globalAlpha = 1; }
+  rota.forEach((s, i) => { if (s.polo || !frente([s.lon, s.lat])) return; const [x, y] = proj([s.lon, s.lat]), foi = i <= o.i; cx.beginPath(); cx.arc(x, y, foi ? 2.6 : 1.8, 0, 7); cx.fillStyle = foi ? '#ff5a4d' : '#ffffffb0'; cx.fill(); });
+  const prox = o.fase === 'noite' && o.para.polo ? null : o.entregando ? o.de : o.para;
+  if (prox && !prox.casa && !prox.polo) { const a = proj([prox.lon, prox.lat]), b = proj([casa.lon, casa.lat]); rotulo(prox, prox.n, '#ffb84d', p, Math.abs(a[1] - b[1]) < 20 && a[0] - b[0] < 0 && b[0] - a[0] < 140); rotulo(casa, casa.gps ? 'Você' : casa.n, '#ff3b4a', p + 500, Math.abs(a[1] - b[1]) < 20 && a[0] >= b[0] && a[0] - b[0] < 140); } else
+  rotulo(casa, casa.gps ? 'Você' : casa.n, '#ff3b4a', p + 500);
+  cx.restore();
 }
 
 /* ---------- quadro a quadro ---------- */
@@ -259,10 +263,10 @@ function quadro(p) {
   if (o.para !== o.de && !o.para.polo && !o.de.polo) lado = difAng(b[0], a[0]) >= 0 ? 1 : -1;
   const vai = segue ? [-pos[0], -pos[1] * .75] : alvo;
   if (vai && !pega) { const k = calmo ? 1 : 1 - Math.exp(-dt / 350); rot = [rot[0] + difAng(vai[0], rot[0]) * k, rot[1] + (vai[1] - rot[1]) * k]; }
-  desenha(t, o);
-  const el = $('treno'), ve = frente(pos), [x, y] = proj(pos), bal = calmo ? 0 : Math.sin(p / 420) * 4, lim = Math.hypot(x - W / 2, y - W / 2) < W / 2;
+  desenha(t, o, p);
+  const el = $('treno'), ve = frente(pos), [x, y] = proj(pos), bal = calmo ? 0 : Math.sin(p / 420) * 4, lim = Math.hypot(x - W / 2, y - W / 2) < W * .47;
   el.style.visibility = ve && lim ? '' : 'hidden';
-  el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight * .8 + bal}px) scaleX(${lado})`;
+  el.style.transform = `translate(${x - el.offsetWidth / 2}px,${y - el.offsetHeight * 1.05 + bal}px) scaleX(${lado}) rotate(${calmo ? 0 : Math.sin(p / 900) * 2 - 3}deg)`;
   if (rabo) { const q = proj(rabo.em); $('rab').style.left = q[0] + 'px'; $('rab').style.top = q[1] + 'px'; }
   if (tAnt < minha.t && t >= minha.t) chegou(); tAnt = t;
   const s = Math.floor(p / (sim ? 200 : 1000)); if (s !== segundo) { segundo = s; painel(); }
@@ -308,7 +312,7 @@ function fala(s, ms = 4200) { const f = $('fala'); f.textContent = s; f.hidden =
 function some() { if (!rabo) return; clearTimeout(rabo.t); rabo = null; $('rab').hidden = true; $('treno').classList.remove('gira'); }
 function apronta() {
   if (rabo || rabanadas >= 7 || !W || document.hidden || $('chegou').open) return;
-  const an = Math.random() * 6.28, r = W * (.24 + Math.random() * .1), em = proj.invert([W / 2 + Math.cos(an) * r, W * .4 + Math.sin(an) * r * .6]); if (!em) return;
+  const an = Math.random() * 6.28, r = W * (.24 + Math.random() * .1), em = proj.invert([W / 2 + Math.cos(an) * r, W * .38 + Math.sin(an) * r * .5]); if (!em) return;
   rabo = { em, t: setTimeout(() => { some(); fala('Rá! Fugi. Ninguém pega o Rabugildo!'); }, 7000) };
   $('rab').innerHTML = quati(false); $('rab').hidden = false; $('treno').classList.add('gira'); fala('Rabugildo: ' + ARTES[Math.floor(Math.random() * ARTES.length)], 6800);
 }
@@ -343,16 +347,16 @@ $('todas').onclick = () => { tudo = !tudo; $('todas').textContent = tudo ? 'Most
 /* ---------- cartinha ---------- */
 const RESP = ['Conferi duas vezes a lista e o seu nome brilha. Continue assim!', 'O “quase” foi por causa daquela louça na pia. Eu vi. Mesmo assim, está valendo!', 'O Rabugildo falou bem de você, o que me preocupa. Ajude na ceia e ficamos quites.'];
 const tela = document.createElement('canvas'); tela.width = 1080; tela.height = 1350; const c2 = tela.getContext('2d');
-const imagem = h => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="940" height="362" ')); });
+const imagem = h => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = h; });
 function texto(s, x, y, larg, lh, max) { let l = '', n = 0; for (const p of s.split(/\s+/)) { let w = p; while (c2.measureText(w).width > larg) w = w.slice(0, -1); const u = l ? l + ' ' + w : w; if (c2.measureText(u).width > larg && l) { c2.fillText(l, x, y + n++ * lh); l = w; if (n === max) return y + n * lh; } else l = u; } c2.fillText(l, x, y + n * lh); return y + (n + 1) * lh; }
 let vez = 0;
 async function cartao() {
-  const v = ++vez, arte = await imagem(treno(rabanadas >= 7)); if (v !== vez) return;
+  const v = ++vez, arte = await imagem(ARTE[rabanadas >= 7 ? 'trenoQuati' : 'treno']); if (v !== vez) return;
   const D = '800 {}px Grandstander,"Trebuchet MS",sans-serif', T = '600 {}px Figtree,system-ui,sans-serif', f = (m, n) => c2.font = m.replace('{}', n), c = c2;
-  c.fillStyle = '#fff3e2'; c.fillRect(0, 0, 1080, 1350); c.fillStyle = '#4a0d2b'; c.fillRect(0, 0, 1080, 500);
+  c.fillStyle = '#fff3e2'; c.fillRect(0, 0, 1080, 1350); c.fillStyle = '#0b1a33'; c.fillRect(0, 0, 1080, 500);
   c.fillStyle = '#ffffff'; for (let i = 0; i < 70; i++) { c.beginPath(); c.arc(i * 397 % 1080, i * 211 % 470, 2 + i % 4, 0, 7); c.fill(); }
   c.fillStyle = '#c9efe4'; c.beginPath(); c.arc(540, 1080, 700, 0, 7); c.save(); c.beginPath(); c.rect(0, 0, 1080, 500); c.clip(); c.beginPath(); c.arc(540, 1080, 700, 0, 7); c.fill(); c.restore();
-  c.drawImage(arte, 90, 70, 900, 346);
+  c.drawImage(arte, 50, 20, 980, 980 * arte.height / arte.width);
   for (let i = 0; i < 28; i++) { c.fillStyle = i % 2 ? '#fff3e2' : '#c41f2d'; c.fillRect(i * 40, 500, 40, 18); }
   const nome = $('nome').value.trim() || 'você que está lendo', ped = $('pedido').value.trim(); c.fillStyle = '#4a0d2b'; c.textBaseline = 'top';
   f(D, 76); let y = texto(`Para ${nome}`, 80, 585, 920, 84, 2) + 18; f(T, 42);
@@ -381,10 +385,14 @@ function sino() { for (let i = 0; i < 6; i++) for (const f of [2093, 2637, 3520]
 function caixinha() { let q = 0; for (const [f, d] of [[784, 1.5], [880, .5], [784, 1], [659, 3], [784, 1.5], [880, .5], [784, 1], [659, 3], [1175, 2], [1175, 1], [988, 3], [1047, 2], [1047, 1], [784, 3]]) { nota(f, q * .42, d * .42 + .7); q += d; } }
 $('som').onclick = () => { ouve = !ouve; $('som').setAttribute('aria-pressed', ouve); $('som').textContent = ouve ? 'Sinos ligados' : 'Ligar os sinos'; if (ouve) { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); sino(); } };
 
+/* ---------- estrelas ---------- */
+const ceu = $('ceu'), roCeu = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1), w = ceu.clientWidth, h = ceu.clientHeight, c = ceu.getContext('2d'); ceu.width = w * d; ceu.height = h * d; c.scale(d, d); let s = 9; const a = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0, n = w * h / 1500; i < n; i++) { const m = a() ** 6; c.globalAlpha = .25 + a() * .6; c.fillStyle = ['#fff', '#cfe0ff', '#ffe9cf'][Math.floor(a() * 3)]; c.beginPath(); c.arc(a() * w, a() * h, .4 + m * 1.3, 0, 7); c.fill(); } }); roCeu.observe(ceu);
+
 /* ---------- neve ---------- */
 let nevasca = 0; const nv = $('neve'), nc = nv.getContext('2d'), flocos = Array.from({ length: 110 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .02 + Math.random() * .05, i }));
 const roNeve = new ResizeObserver(() => { nv.width = innerWidth; nv.height = innerHeight; if (calmo) neva(0); }); roNeve.observe(document.documentElement);
-function neva(dt) { nc.clearRect(0, 0, nv.width, nv.height); nc.fillStyle = '#ffffff9c'; for (const f of flocos) { if (!nevasca && f.i > 45) break; f.y = (f.y + f.v * dt * (nevasca ? 2.5 : 1)) % 1; nc.beginPath(); nc.arc((f.x + Math.sin(f.y * 9 + f.i) * .012) * nv.width, f.y * nv.height, f.r, 0, 7); nc.fill(); } }
+function neva(dt) { nc.clearRect(0, 0, nv.width, nv.height); nc.fillStyle = '#ffffff80'; for (const f of flocos) { if (!nevasca && f.i > 28) break; f.y = (f.y + f.v * dt * (nevasca ? 2.5 : 1)) % 1; nc.beginPath(); nc.arc((f.x + Math.sin(f.y * 9 + f.i) * .012) * nv.width, f.y * nv.height, f.r, 0, 7); nc.fill(); } }
 let nAnt = 0; if (!calmo) requestAnimationFrame(function cai(p) { requestAnimationFrame(cai); if (p - nAnt < 32) return; neva(Math.min(.1, (p - nAnt) / 1e3)); nAnt = p; });
 
 opcoes(); painel(); lista(); cartao(); document.fonts?.ready.then(cartao); Promise.all([document.fonts?.load('800 40px Grandstander'), document.fonts?.load('600 40px Figtree')]).then(cartao).catch(() => {});
