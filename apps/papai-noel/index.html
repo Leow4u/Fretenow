@@ -205,7 +205,7 @@ function opcoes() {
 }
 function mudaCasa(c) { casa = c; guarda('casa', JSON.stringify(c)); remonta(); opcoes(); tAnt = tempo(); lista(); cartao(); painel(); olha(c); }
 $('cidade').onchange = e => { if (e.target.value !== 'gps') mudaCasa(cidades[e.target.value]); };
-const politica = document.permissionsPolicy || document.featurePolicy, noClaude = !!window.claude;
+const politica = document.permissionsPolicy || document.featurePolicy, noClaude = !!window.claude || self !== top;
 if (navigator.geolocation && !noClaude && isSecureContext && (!politica || politica.allowsFeature('geolocation'))) {
   $('gps').hidden = false;
   $('gps').onclick = () => { $('gps').textContent = 'Procurando você…'; navigator.geolocation.getCurrentPosition(
@@ -366,7 +366,7 @@ for (const i of ['nome', 'pedido', 'fui']) { const g = guarda(i); if (g !== null
 if (!$('fui').value) $('fui').value = '0';
 $('form').onsubmit = e => e.preventDefault();
 const blob = () => new Promise(r => tela.toBlob(r, 'image/png')), avisa = s => $('cAviso').textContent = s;
-if (noClaude) window.claude.use?.('downloads').then(d => { if (!d) return; $('baixar').hidden = false; $('baixar').onclick = async () => { try { await d.save({ filename: 'carta-papai-noel.png', data: await blob() }); avisa('Cartão salvo.'); } catch { avisa('O cartão não foi salvo. Você pode segurar o dedo na imagem.'); } }; }).catch(() => {});
+if (noClaude) window.claude?.use?.('downloads')?.then(d => { if (!d) return; $('baixar').hidden = false; $('baixar').onclick = async () => { try { await d.save({ filename: 'carta-papai-noel.png', data: await blob() }); avisa('Cartão salvo.'); } catch { avisa('O cartão não foi salvo. Você pode segurar o dedo na imagem.'); } }; }).catch(() => {});
 else {
   $('baixar').hidden = false; $('baixar').onclick = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = 'carta-papai-noel.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
   if (navigator.canShare?.({ files: [new File([], 'a.png', { type: 'image/png' })] })) { $('mandar').hidden = false; $('mandar').onclick = async () => { try { await navigator.share({ files: [new File([await blob()], 'carta-papai-noel.png', { type: 'image/png' })], text: 'Minha carta do Papai Noel!' }); } catch {} }; }
