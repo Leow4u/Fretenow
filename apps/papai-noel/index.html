@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cadê o Papai Noel?</title>
-<meta name="claude:search" content="Rastreador do Papai Noel em português, ao vivo na noite de Natal. A Terra vista do espaço, à noite e com as luzes das cidades, mostra o trenó cidade por cidade; a pessoa escolhe a cidade dela e vê a que horas ele passa. Tem também um jogo de pegar o Rabugildo, um quati ranzinza que atrapalha a viagem, e uma cartinha com resposta em imagem. Santa tracker, contagem regressiva de Natal.">
+<meta name="claude:search" content="Rastreador do Papai Noel em português, ao vivo na noite de Natal. A Terra vista do espaço, à noite e com as luzes das cidades, mostra o trenó cidade por cidade; a pessoa escolhe a cidade dela e vê a que horas ele passa. Tem também um jogo de pegar o Rabugildo, um quati ranzinza que atrapalha a viagem, e uma cartinha com resposta em imagem. Toca música de Natal e guizos. Santa tracker, contagem regressiva de Natal.">
 <meta name="theme-color" content="#050a18">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@600;800&display=swap">
 <style>
@@ -44,6 +44,8 @@ label{display:block;font-weight:700;margin-bottom:6px}
 #rab{position:absolute;width:112px;height:112px;margin:-56px;padding:0;border-radius:50%;background:none;animation:pula .5s ease-out}
 #rab:hover{background:none}#rab img,#retrato img,#chArte img{display:block;width:100%}
 @keyframes pula{0%{transform:scale(0)}70%{transform:scale(1.2)}}
+#som{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:14px;background:var(--creme)}#som.mudo .on,#som:not(.mudo) .off{display:none}
+#som.mini{width:46px;padding:0;justify-content:center}#som.mini span{display:none}
 #fala{position:absolute;left:4%;right:4%;bottom:1%;margin:auto;width:fit-content;max-width:420px;background:var(--creme);color:var(--vinho);border-radius:18px;padding:12px 18px;font-weight:600;text-align:center;line-height:1.35}
 #palco .row{justify-content:center;margin-top:12px}
 #agora{font-size:19px;line-height:1.4;margin-top:10px}#agora b{color:#fff}
@@ -103,6 +105,7 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
       <div id="treno" aria-hidden="true"></div>
       <button id="rab" type="button" aria-label="Pegar o Rabugildo" hidden></button>
       <p id="fala" role="status" hidden></p>
+      <button id="som" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M15.5 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="somTxt">Toque para ouvir</span></button>
     </div>
     <div class="row">
       <button class="q" id="seguir" type="button" aria-pressed="true">Seguir o trenó</button>
@@ -120,7 +123,7 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
       <div><dt>até você, em linha reta</dt><dd id="pDist">-</dd></div>
       <div><dt>paradas feitas</dt><dd id="pPar">0</dd></div>
     </dl>
-    <div class="row"><button id="rapida" type="button">Ver a noite toda em 2 minutos</button><button class="q" id="som" type="button" aria-pressed="false">Ligar os sinos</button></div>
+    <div class="row"><button id="rapida" type="button">Ver a noite toda em 2 minutos</button></div>
   </div>
 </div></section>
 
@@ -160,6 +163,7 @@ footer{background:var(--fundo);padding:26px max(5vw,16px);font-size:14px;color:v
 <script src="rota.js"></script>
 <script src="globo.js"></script>
 <script src="arte.js"></script>
+<script src="som.js"></script>
 <script>{
 const $ = i => document.getElementById(i), H = 3600e3, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem('noel-' + k); localStorage.setItem('noel-' + k, v); } catch { return null; } };
@@ -288,7 +292,8 @@ function painel() {
   const ini = rota[1].t, fim = rota[rota.length - 2].t, fr = Math.max(0, Math.min(1, (t - ini) / (fim - ini)));
   $('pPres').textContent = numero(fr * 2.1e9); $('pPar').textContent = `${Math.max(0, Math.min(o.i, rota.length - 2))} de ${rota.length - 2}`;
   $('pDist').textContent = numero(Rota.km({ lat: pos[1], lon: pos[0] }, casa)) + ' km';
-  if (o.i !== paradaAnt) { paradaAnt = o.i; lista(); if (o.i && ouve && !sim) sino(); }
+  if (o.i !== paradaAnt) { paradaAnt = o.i; lista(); if (o.i && tocando()) som.efeito('parada'); }
+  som?.voando(o.fase === 'noite');
 }
 function quanto(ms) { const s = Math.max(0, Math.floor(ms / 1e3)), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d ? `${d} d ${h} h` : h ? `${h} h ${dois(m)} min` : m ? `${m} min ${dois(s % 60)} s` : `${s} s`; }
 function aoVivo() { sim = null; tAnt = tempo(); $('rapida').textContent = 'Ver a noite toda em 2 minutos'; paradaAnt = -1; painel(); }
@@ -299,10 +304,10 @@ function chegou() {
   if ($('chegou').open) return;
   $('chArte').innerHTML = treno(rabanadas >= 7); $('chTit').textContent = casa.gps ? 'Ele está aí em cima!' : `Ele chegou em ${casa.n}!`;
   $('chTxt').textContent = sim ? `Ensaio geral: na noite de Natal isso acontece às ${hora(minha.t)}.` : 'Apague a luz, feche os olhos e nada de espiar. Se ouvir um sino no telhado, é ele.';
-  $('chOk').textContent = sim ? 'Continuar a viagem' : 'Já fui dormir!'; $('chegou').showModal(); nevasca = 1; if (ouve) caixinha();
+  $('chOk').textContent = sim ? 'Continuar a viagem' : 'Já fui dormir!'; $('chegou').showModal(); nevasca = 1; if (tocando()) som.chegou();
 }
 $('chOk').onclick = () => $('chegou').close();
-$('chegou').onclose = () => nevasca = 0;
+$('chegou').onclose = () => { nevasca = 0; som?.segue(); };
 
 /* ---------- Rabugildo ---------- */
 let rabanadas = Math.min(7, +guarda('rabanadas') || 0), rabo = null, falaT;
@@ -313,10 +318,10 @@ function some() { if (!rabo) return; clearTimeout(rabo.t); rabo = null; $('rab')
 function apronta() {
   if (rabo || rabanadas >= 7 || !W || document.hidden || $('chegou').open) return;
   const an = Math.random() * 6.28, r = W * (.24 + Math.random() * .1), em = proj.invert([W / 2 + Math.cos(an) * r, W * .38 + Math.sin(an) * r * .5]); if (!em) return;
-  rabo = { em, t: setTimeout(() => { some(); fala('Rá! Fugi. Ninguém pega o Rabugildo!'); }, 7000) };
-  $('rab').innerHTML = quati(false); $('rab').hidden = false; $('treno').classList.add('gira'); fala('Rabugildo: ' + ARTES[Math.floor(Math.random() * ARTES.length)], 6800);
+  rabo = { em, t: setTimeout(() => { some(); if (tocando()) som.efeito('fugiu'); fala('Rá! Fugi. Ninguém pega o Rabugildo!'); }, 7000) };
+  $('rab').innerHTML = quati(false); $('rab').hidden = false; $('treno').classList.add('gira'); if (tocando()) som.efeito('apronta'); fala('Rabugildo: ' + ARTES[Math.floor(Math.random() * ARTES.length)], 6800);
 }
-$('rab').onclick = () => { some(); fala('Rabugildo: ' + PEGO[rabanadas], 5000); rabanadas++; guarda('rabanadas', rabanadas); if (ouve) sino(); estado(); };
+$('rab').onclick = () => { some(); fala('Rabugildo: ' + PEGO[rabanadas], 5000); rabanadas++; guarda('rabanadas', rabanadas); if (tocando()) som.efeito(rabanadas >= 7 ? 'copiloto' : 'pegou'); estado(); };
 function estado() {
   const fim = rabanadas >= 7; $('retrato').innerHTML = quati(fim); $('treno').innerHTML = treno(fim);
   $('prato').innerHTML = Array.from({ length: 7 }, (_, i) => `<li${i < rabanadas ? ' class="ok"' : ''}></li>`).join('');
@@ -378,12 +383,20 @@ else {
 $('copiar').onclick = async () => { const link = noClaude ? '' : ' ' + location.href.split('#')[0]; try { await navigator.clipboard.writeText(`O Papai Noel passa ${casa.gps ? 'aqui' : 'em ' + casa.n} às ${hora(minha.t)}! Veja onde ele está agora e ajude a pegar o Rabugildo.${link}`); avisa(noClaude ? 'Convite copiado. Cole junto o link desta página.' : 'Convite copiado, com o link.'); } catch { avisa('Seu navegador não deixou copiar.'); } };
 
 /* ---------- som ---------- */
-let ouve = false, ac;
-function nota(f, q, dur, v = .12) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + q; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); }
-function sino() { for (let i = 0; i < 6; i++) for (const f of [2093, 2637, 3520]) nota(f, i * .16, .14, .035); }
-// "Noite Feliz" (Gruber, 1818, domínio público), só a abertura.
-function caixinha() { let q = 0; for (const [f, d] of [[784, 1.5], [880, .5], [784, 1], [659, 3], [784, 1.5], [880, .5], [784, 1], [659, 3], [1175, 2], [1175, 1], [988, 3], [1047, 2], [1047, 1], [784, 3]]) { nota(f, q * .42, d * .42 + .7); q += d; } }
-$('som').onclick = () => { ouve = !ouve; $('som').setAttribute('aria-pressed', ouve); $('som').textContent = ouve ? 'Sinos ligados' : 'Ligar os sinos'; if (ouve) { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); sino(); } };
+// O navegador só libera áudio depois de um toque: o som começa na primeira interação com a página.
+let som = null, querSom = guarda('som') !== '0';
+const tocando = () => som && querSom;
+function rotuloSom() { $('som').classList.toggle('mini', !!som || !querSom); $('som').classList.toggle('mudo', !querSom); $('som').setAttribute('aria-label', querSom && som ? 'Desligar o som' : 'Ligar o som'); $('somTxt').textContent = !querSom ? 'Sem som' : som ? 'Som ligado' : 'Toque para ouvir'; }
+async function ligaSom() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { som ||= CriaSom(new AC()); som.voando(Rota.onde(rota, tempo()).fase === 'noite'); await som.liga(); } catch { som = null; } rotuloSom();
+}
+$('som').onclick = () => { if (querSom && !som) return ligaSom(); querSom = !querSom; guarda('som', querSom ? '1' : '0'); if (querSom) ligaSom(); else som?.desliga(); rotuloSom(); };
+function primeiro(e) { if (som || !querSom) return; if (e.target.closest?.('#som') || (e.type === 'keydown' && ['Tab', 'Escape', 'Shift'].includes(e.key))) return; ligaSom(); }
+for (const ev of ['pointerup', 'keydown']) addEventListener(ev, primeiro, true);
+document.addEventListener('visibilitychange', () => { if (!tocando()) return; if (document.hidden) som.desliga(); else som.liga().catch(() => {}); });
+addEventListener('click', e => { const b = e.target.closest?.('button'); if (b && b.id !== 'rab' && b.id !== 'som' && tocando()) som.efeito(b.id === 'rapida' ? 'decola' : 'toque'); });
+rotuloSom();
 
 /* ---------- estrelas ---------- */
 const ceu = $('ceu'), roCeu = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1), w = ceu.clientWidth, h = ceu.clientHeight, c = ceu.getContext('2d'); ceu.width = w * d; ceu.height = h * d; c.scale(d, d); let s = 9; const a = () => (s = s * 16807 % 2147483647) / 2147483647;
